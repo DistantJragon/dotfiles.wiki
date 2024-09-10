@@ -1,4 +1,5 @@
-[Home](https://github.com/DistantJragon/.dotfiles/wiki)
-
-- [nvim](nvim/nvim.md)
-- [placeholder](/nvim/placeholder.md)
+[Home](Home.md)
+<details><summary>[nvim](https://github.com/DistantJragon/.dotfiles/wiki/nvim/nvim.md)</summary>
+  [nvim.md](nvim/nvim.md)
+  [placeholder.md](nvim/placeholder.md)
+</details>

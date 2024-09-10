@@ -11,6 +11,8 @@ import os
 from typing import override
 
 wiki_root = "https://github.com/DistantJragon/.dotfiles/wiki"
+sidebar_file_name = "_Sidebar.md"
+sidebar_file = open(sidebar_file_name, "w")
 
 # Directories and files can either start with a number or not. If they start with a number, they are ordered.
 # Unordered directories and files are sorted alphabetically.
@@ -24,10 +26,12 @@ respect_order = True
 order_number_separator = "-"
 
 # This variable controls if the order number should be removed from the directory name.
-remove_directory_order_number = True
+remove_order_number = True
 
 # This variable controls whether ordered items appear first or last.
 ordered_directories_first = True
+
+indentation = "  "
 
 
 class DirectoryItem:
@@ -39,7 +43,8 @@ class DirectoryItem:
         self.items: list[DirectoryItem] | None = items
 
     def directory_tree_str(self, depth: int = 0) -> str:
-        final_str: str = "  " * depth + self.name + "\n"
+        name_print = self.name + "/" if self.items is not None else self.name
+        final_str: str = indentation * depth + f"{name_print}\n"
         if self.items is None:
             return final_str
         for directory in self.items:
@@ -87,13 +92,37 @@ class DirectoryItem:
                 self.items.extend(unordered_items)
                 self.items.extend(ordered_items)
 
-        elif remove_directory_order_number:
+        elif remove_order_number:
             self.items.sort(key=lambda x: x.filter_order_number())
         else:
             self.items.sort(key=lambda x: x.name)
 
         for directory in self.items:
             directory.sort_items()
+
+    def write_to_sidebar(self, depth: int = 0):
+        name_print = self.name if remove_order_number else self.filter_order_number()
+        if self.items is None:
+            _ = sidebar_file.write(
+                indentation * depth + f"[{name_print}]({self.path})\n"
+            )
+        else:
+            # make a details block for the directory
+            # if the directory has a file with same name, link to it in the summary
+            directory_file = f"{self.path}/{self.name}.md"
+            directory_file_exists = os.path.exists(directory_file)
+            if os.path.exists(directory_file_exists):
+                _ = sidebar_file.write(
+                    indentation * depth
+                    + f"<details><summary>[{name_print}]({wiki_root}/{self.path}/{self.name}.md)</summary>\n"
+                )
+            else:
+                _ = sidebar_file.write(
+                    indentation * depth + f"- {name_print}\n")
+            for item in self.items:
+                item.write_to_sidebar(depth + 1)
+            if directory_file_exists:
+                _ = sidebar_file.write(indentation * depth + "</details>\n")
 
 
 # This function returns a list of files and directories.
@@ -102,7 +131,7 @@ def get_directory_items(directory: str) -> list[DirectoryItem]:
     for de in os.scandir(directory):
         if de.name.startswith("."):
             continue
-        if de.is_dir():
+        elif de.is_dir():
             directory_items.append(
                 DirectoryItem(de.name, de.path, get_directory_items(de.path))
             )
@@ -113,7 +142,7 @@ def get_directory_items(directory: str) -> list[DirectoryItem]:
 
 
 repo_file_tree: DirectoryItem = DirectoryItem(
-    "Wiki", "/", get_directory_items("."))
+    "Wiki", "./", get_directory_items("."))
 
 if repo_file_tree.items is None:
     exit(1)
@@ -128,3 +157,12 @@ repo_file_tree.items = [
     item for item in repo_file_tree.items if item.items is not None]
 
 print(repo_file_tree)
+
+# Write the starting Home.md link to the sidebar
+_ = sidebar_file.write(f"[Home](Home.md)\n")
+
+# Write the rest of the sidebar
+for item in repo_file_tree.items:
+    item.write_to_sidebar()
+
+sidebar_file.close()
