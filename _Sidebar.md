@@ -1,2 +1,4 @@
 [Home](https://github.com/DistantJragon/.dotfiles/wiki)
-* [nvim](https://www.placeholder-vjfhawvlhawvfvh.com)
+
+- [nvim](nvim/nvim.md)
+- [placeholder](/nvim/placeholder.md)
