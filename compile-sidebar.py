@@ -13,10 +13,10 @@ from typing import override
 wiki_root = "https://github.com/DistantJragon/.dotfiles/wiki"
 sidebar_file_name = "_Sidebar.md"
 sidebar_file = open(sidebar_file_name, "w")
+home_link_text = "Dotfiles Home"
 
 # Directories and files can either start with a number or not. If they start with a number, they are ordered.
 # Unordered directories and files are sorted alphabetically.
-# Home.md is always the first item in the sidebar.
 
 # This variable controls if the script should respect the order.
 # If this is set to False, all directories will be sorted alphabetically.
@@ -100,30 +100,32 @@ class DirectoryItem:
         for directory in self.items:
             directory.sort_items()
 
-    def get_link(self) -> tuple[str, bool]:
+    def get_link(self) -> str:
         name_print = self.name if remove_order_number else self.filter_order_number()
         url_path = f"{wiki_root}/{self.path}"
         if self.items is None:
-            return (f'<a href="{url_path}">{name_print}</a>)', True)
+            return f'<a href="{url_path}">{name_print}</a>'
         else:
             directory_file = f"{self.path}/{self.name}.md"
             if os.path.exists(directory_file):
-                return (f'<a href="{url_path}/{self.name}.md">{name_print}</a>', True)
-            return (name_print, False)
+                return f'{name_print} <a href="{url_path}/{self.name}.md">(Home)</a>'
+            return name_print
 
     def write_to_sidebar(self, depth: int = 0):
         if self.items is None:
             _ = sidebar_file.write(
-                indentation * depth + self.get_link()[0] + "\n"
+                indentation * depth + self.get_link() + "<br>\n"
             )
         else:
             # make a details block for the directory
             # if the directory has a file with same name, link to it in the summary
             _ = sidebar_file.write(
                 indentation * depth
-                + "<details><summary>" + self.get_link()[0] + "</summary>\n"
+                + "<details><summary>" + self.get_link() + "</summary>\n"
             )
             for item in self.items:
+                if item.name == self.name + ".md": 
+                    continue
                 item.write_to_sidebar(depth + 1)
             _ = sidebar_file.write(indentation * depth + "</details>\n")
 
@@ -162,7 +164,7 @@ repo_file_tree.items = [
 print(repo_file_tree)
 
 # Write the starting Home.md link to the sidebar
-_ = sidebar_file.write(f"[Home](Home.md)\n")
+_ = sidebar_file.write(f"[{home_link_text}]({wiki_root})\n")
 
 # Write the rest of the sidebar
 for item in repo_file_tree.items:
