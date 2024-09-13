@@ -100,29 +100,32 @@ class DirectoryItem:
         for directory in self.items:
             directory.sort_items()
 
-    def write_to_sidebar(self, depth: int = 0):
+    def get_link(self) -> tuple[str, bool]:
         name_print = self.name if remove_order_number else self.filter_order_number()
+        url_path = f"{wiki_root}/{self.path}"
+        if self.items is None:
+            return (f'<a href="{url_path}">{name_print}</a>)', True)
+        else:
+            directory_file = f"{self.path}/{self.name}.md"
+            if os.path.exists(directory_file):
+                return (f'<a href="{url_path}/{self.name}.md">{name_print}</a>', True)
+            return (name_print, False)
+
+    def write_to_sidebar(self, depth: int = 0):
         if self.items is None:
             _ = sidebar_file.write(
-                indentation * depth + f"[{name_print}]({self.path})\n"
+                indentation * depth + self.get_link()[0] + "\n"
             )
         else:
             # make a details block for the directory
             # if the directory has a file with same name, link to it in the summary
-            directory_file = f"{self.path}/{self.name}.md"
-            directory_file_exists = os.path.exists(directory_file)
-            if os.path.exists(directory_file_exists):
-                _ = sidebar_file.write(
-                    indentation * depth
-                    + f"<details><summary>[{name_print}]({wiki_root}/{self.path}/{self.name}.md)</summary>\n"
-                )
-            else:
-                _ = sidebar_file.write(
-                    indentation * depth + f"- {name_print}\n")
+            _ = sidebar_file.write(
+                indentation * depth
+                + "<details><summary>" + self.get_link()[0] + "</summary>\n"
+            )
             for item in self.items:
                 item.write_to_sidebar(depth + 1)
-            if directory_file_exists:
-                _ = sidebar_file.write(indentation * depth + "</details>\n")
+            _ = sidebar_file.write(indentation * depth + "</details>\n")
 
 
 # This function returns a list of files and directories.
