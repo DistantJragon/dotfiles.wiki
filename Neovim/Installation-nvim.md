@@ -10,12 +10,12 @@ included in the "install" directory on Windows.
 
 # Recommended Tools
 
-- A package manager (e.g. `apt`, `brew`, `pacman`, `winget`, `choco`, etc.)
+- A package manager (e.g. `apt`, `brew`, `pacman`, `winget`, `choco`, etc.)  
   While installing Neovim without a package manager is possible, updating the Neovim program is much easier with one.
   From my observations, the chocolatey package manager for Windows is the most popular package manager, however, some
   are concerned about the security of chocolatey due to most packages running third-party scripts during installation.
 
-- [A Nerd Font](https://www.nerdfonts.com/)
+- [A Nerd Font](https://www.nerdfonts.com/)  
   This is a fonnt that includes a lot of icons and symbols that Neovim can use. It is not required, but it is
   recommended, as some symbols will show as generic Unicode placeholders instead of symbols. Your terminal emulator must
   also be configured to use this font.
@@ -29,7 +29,7 @@ included in the "install" directory on Windows.
 >
 > "JetbrainsMono Nerd Font and not JetbrainsMono Nerd Font **Mono**"
 
-- Other tools required for various Neovim plugins and functionalities
+- Other tools required for various Neovim plugins and functionalities  
   There are many plugins and tools that can be used with Neovim, and some of them require additional tools to be
   useful. pip with Python, and npm with Node.js are common requirements for plugins used in these dotfiles, however,
   they don't satisfy all requirements. I would recommend looking at the plugins, especially all the packages and LSPs
@@ -48,24 +48,24 @@ included in the "install" directory on Windows.
 
 # Other Tools
 
-- [ripgrep](https://github.com/BurntSushi/ripgrep)
+- [ripgrep](https://github.com/BurntSushi/ripgrep)  
   This is a fast search tool that [Telescope](https://github.com/nvim-telescope/telescope.nvim), a Neovim plugin, can
   use to search for text in files. It is not required, but it is recommended,
   because it enables useful functions (`live_grep` and `grep_string`). It can be installed with most package managers.
 
-- A C compiler
+- A C compiler  
   A few features and plugins require a C compiler to be installed and available in the PATH. Here are a few examples:
 
   1. [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (for some languages)
   2. [vim-matchup](https://github.com/andymass/vim-matchup)
 
-- [cmake](https://cmake.org/)
+- [cmake](https://cmake.org/)  
   [telescope-fzf-native](https://github.com/nvim-telescope/telescope-fzf-native.nvim) is built with cmake, and it allows
   [Telescope](https://github.com/nvim-telescope/telescope.nvim) to fuzzy find files with fzf. It also accelerates
   searching. (telescope-fzf-native will use [make](https://www.gnu.org/software/make/)
   if it is installed and cmake is not.)
 
-- [ctags](https://github.com/universal-ctags/ctags)
+- [ctags](https://github.com/universal-ctags/ctags)  
   [vim-gutentags](https://github.com/ludovicchabant/vim-gutentags) automatically generates ctags (although I only ever
   planned to use gutentags so VimTeX could enable jumping between tags, and as of writing, it seems I have disabled
   automatic ctags generation, including by accident TeX files).
