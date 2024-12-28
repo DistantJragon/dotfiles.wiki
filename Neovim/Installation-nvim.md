@@ -49,23 +49,27 @@ included in the "install" directory on Windows.
 # Other Tools
 
 - [ripgrep](https://github.com/BurntSushi/ripgrep)
+
   This is a fast search tool that [Telescope](https://github.com/nvim-telescope/telescope.nvim), a Neovim plugin, can
   use to search for text in files. It is not required, but it is recommended,
   because it enables useful functions (`live_grep` and `grep_string`). It can be installed with most package managers.
 
 - A C compiler
+
   A few features and plugins require a C compiler to be installed and available in the PATH. Here are a few examples:
 
   1. [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (for some languages)
   2. [vim-matchup](https://github.com/andymass/vim-matchup)
 
 - [cmake](https://cmake.org/)
+
   [telescope-fzf-native](https://github.com/nvim-telescope/telescope-fzf-native.nvim) is built with cmake, and it allows
   [Telescope](https://github.com/nvim-telescope/telescope.nvim) to fuzzy find files with fzf. It also accelerates
   searching. (telescope-fzf-native will use [make](https://www.gnu.org/software/make/)
   if it is installed and cmake is not.)
 
 - [ctags](https://github.com/universal-ctags/ctags)
+
   [vim-gutentags](https://github.com/ludovicchabant/vim-gutentags) automatically generates ctags (although I only ever
   planned to use gutentags so VimTeX could enable jumping between tags, and as of writing, it seems I have disabled
   automatic ctags generation, including by accident TeX files).
