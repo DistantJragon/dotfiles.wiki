@@ -39,7 +39,7 @@ class DirectoryItem:
         self.name: str = name
         # Need to replace \ with /
         # Need to remove the ./ from the path.
-        self.path = path.replace("\\", "/")[2:]
+        self.path: str = path.replace("\\", "/")[2:]
         self.items: list[DirectoryItem] | None = items
 
     def directory_tree_str(self, depth: int = 0) -> str:
@@ -101,30 +101,45 @@ class DirectoryItem:
             directory.sort_items()
 
     def get_link(self) -> str:
+        # name_print = self.name if remove_order_number else self.filter_order_number()
+        # url_path = f"{wiki_root}/{self.path}"
+        # if self.items is None:
+        #     return f'<a href="{url_path}">{name_print}</a>'
+        # else:
+        #     directory_file = f"{self.path}/{self.name}.md"
+        #     if os.path.exists(directory_file):
+        #         return f'{name_print} <a href="{url_path}/{self.name}.md">(Home)</a>'
+        #     return name_print
+        #
+        # GitHub wiki links work differently than the above code expects.
+        # All wiki pages are hosted at f"{wiki_root}/{self.name}" without the .md extension.
+
         name_print = self.name if remove_order_number else self.filter_order_number()
-        url_path = f"{wiki_root}/{self.path}"
+        name_url = self.name.split(".")[0]
+        url_path = f"{wiki_root}/{name_url}"
         if self.items is None:
             return f'<a href="{url_path}">{name_print}</a>'
         else:
             directory_file = f"{self.path}/{self.name}.md"
             if os.path.exists(directory_file):
-                return f'{name_print} <a href="{url_path}/{self.name}.md">(Home)</a>'
+                return f'{name_print} <a href="{url_path}">(Home)</a>'
             return name_print
 
     def write_to_sidebar(self, depth: int = 0):
         if self.items is None:
             _ = sidebar_file.write(
-                indentation * depth + self.get_link() + "<br>\n"
-            )
+                indentation * depth + self.get_link() + "<br>\n")
         else:
             # make a details block for the directory
             # if the directory has a file with same name, link to it in the summary
             _ = sidebar_file.write(
                 indentation * depth
-                + "<details><summary>" + self.get_link() + "</summary>\n"
+                + "<details><summary>"
+                + self.get_link()
+                + "</summary>\n"
             )
             for item in self.items:
-                if item.name == self.name + ".md": 
+                if item.name == self.name + ".md":
                     continue
                 item.write_to_sidebar(depth + 1)
             _ = sidebar_file.write(indentation * depth + "</details>\n")
