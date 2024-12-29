@@ -73,7 +73,7 @@ original repository.
 2. Switch to the master branch by running `git switch master`.
 3. Merge the latest changes from the original repository by running `git merge upstream/master`.
 4. Switch to your personal branch by running `git switch <branch-name>`.
-5. Rebase your personal branch on top of the updated master branch by running `git rebase master`[^1].
+5. Rebase your personal branch on top of the updated master branch by running `git rebase master`[^2].
 6. Address any conflicts that may arise during the rebase process.
    You can use `git status` to check the status of the rebase and `git rebase --continue` to continue the rebase after
    resolving conflicts.
@@ -82,7 +82,7 @@ original repository.
 7. Push the updated personal branch to your fork by running `git push` if you forked the repository.
    If you did not fork the repository, this step can't be completed.
 
-[^1]:
+[^2]:
     [git rebase](https://git-scm.com/docs/git-rebase) rewrites commit history.
     If you are working in a shared repository, you should avoid using git rebase on shared branches.
     If you are working on a personal branch, you can use git rebase to keep your changes on top of all the commits in
