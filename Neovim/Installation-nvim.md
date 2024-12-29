@@ -16,7 +16,7 @@ included in the "install" directory on Windows.
   are concerned about the security of chocolatey due to most packages running third-party scripts during installation.
 
 - [A Nerd Font](https://www.nerdfonts.com/)  
-  This is a fonnt that includes a lot of icons and symbols that Neovim can use. It is not required, but it is
+  This is a font that includes a lot of icons and symbols that Neovim can use. It is not required, but it is
   recommended, as some symbols will show as generic Unicode placeholders instead of symbols. Your terminal emulator must
   also be configured to use this font.
 
