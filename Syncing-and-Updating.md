@@ -1,8 +1,8 @@
 # Updating
 
 These configurations will probably change continuously as I find more features to add or find bugs to fix.
-If you are using these configurations and not making any changes to them (which will probably not be the case), you can
-simply update them by pulling the latest changes from the GitHub repository.
+If you are using these configurations and not making any changes to them (which will probably not be the case),
+you can simply update them by pulling the latest changes from the GitHub repository.
 The process gets more complicated if you wish to make personal changes to the configurations.
 Sometimes, your changes will conflict with the updates I make.
 This wiki page will outline how to manage this issue.
@@ -12,20 +12,23 @@ This wiki page will outline how to manage this issue.
 ## Forking the Repository
 
 The first (and optional) step is to fork the repository.
-Forking the repository will allow you to store your changes on GitHub, thus allowing you to keep your changes
-synchronized across multiple machines, allowing you to share your changes, and keeping your changes safe in case
-something happens to your machine. If you are not interested in these features, you can skip this step.
+Forking the repository will allow you to store your changes on GitHub,
+thus allowing you to keep your changes synchronized across multiple machines,
+allowing you to share your changes, and keeping your changes safe in case something happens to your machine.
+If you are not interested in these features, you can skip this step.
 
 You can fork the repository by either:
 
 - Visiting the [GitHub repository webpage](https://www.github.com/distantjragon/.dotfiles) ([GitHub Docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo?tool=webui))
   1. Click the "Fork" button in the top right corner of the page.
-  2. Edit forking options as you please. For example, you can choose to only fork the master branch.
+  2. Edit forking options as you please.
+     For example, you can choose to only fork the master branch.
      Other branches will either have incomplete features or will have my personal changes that you may not want.
   3. Click "Create fork"
   4. Clone the forked repository to your machine.
 - Using the [GitHub CLI](https://cli.github.com/) ([GitHub Docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo?tool=cli))
-  1. Navigate to the directory where you want to store the forked repository. This location shouldn't matter on Windows.
+  1. Navigate to the directory where you want to store the forked repository.
+     This location shouldn't matter on Windows.
      On Linux, storing the repository in your home directory makes the `stow` command simpler.
   2. Run the following command:  
      `gh repo fork distantjragon/.dotfiles --clone --default-branch-only --remote`
@@ -85,5 +88,6 @@ original repository.
 [^2]:
     [git rebase](https://git-scm.com/docs/git-rebase) rewrites commit history.
     If you are working in a shared repository, you should avoid using git rebase on shared branches.
-    If you are working on a personal branch, you can use git rebase to keep your changes on top of all the commits in
-    the master branch. Be cautious when using git rebase, as it can lead to lost work if used irresponsibly.
+    If you are working on a personal branch,
+    you can use git rebase to keep your changes on top of all the commits in the master branch.
+    Be cautious when using git rebase, as it can lead to lost work if used irresponsibly.
