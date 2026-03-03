@@ -4,5 +4,6 @@
 
 <details><summary>Neovim <a href="https://github.com/DistantJragon/.dotfiles/wiki/Neovim">(Home)</a></summary>
     <a href="https://github.com/DistantJragon/.dotfiles/wiki/Installation-nvim">Installation</a><br>
+    <a href="https://github.com/DistantJragon/.dotfiles/wiki/Recommended-Tools">Recommended Tools</a><br>
     <a href="https://github.com/DistantJragon/.dotfiles/wiki/Troubleshooting-nvim">Troubleshooting</a><br>
 </details>
