@@ -1,10 +1,10 @@
-[Dotfiles Home](https://github.com/DistantJragon/dotfiles/wiki)
+[Dotfiles Home](/Home)
 
-<a href="https://github.com/DistantJragon/dotfiles/wiki/Syncing-and-Updating">Syncing-and-Updating</a><br>
+<a href="/Syncing-and-Updating">Syncing-and-Updating</a><br>
 
-<details><summary>Neovim <a href="https://github.com/DistantJragon/dotfiles/wiki/Neovim">(Home)</a></summary>
-    <a href="https://github.com/DistantJragon/dotfiles/wiki/Installation-nvim">Installation</a><br>
-    <a href="https://github.com/DistantJragon/dotfiles/wiki/Troubleshooting-nvim">Troubleshooting</a>
+<details><summary>Neovim <a href="/Neovim/Neovim">(Home)</a></summary>
+    <a href="/Neovim/Installation-nvim">Installation</a><br>
+    <a href="/Neovim/Troubleshooting-nvim">Troubleshooting</a>
 </details>
-<a href="oh-my-posh">oh my posh</a><br>
-<a href="https://github.com/DistantJragon/dotfiles/wiki/Recommended-Tools">Recommended Tools</a>
+<a href="/oh-my-posh/oh-my-posh">oh my posh</a><br>
+<a href="/Recommended-Tools">Recommended Tools</a>
