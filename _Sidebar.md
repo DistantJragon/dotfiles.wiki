@@ -6,5 +6,5 @@
     <a href="https://github.com/DistantJragon/dotfiles/wiki/Installation-nvim">Installation</a><br>
     <a href="https://github.com/DistantJragon/dotfiles/wiki/Troubleshooting-nvim">Troubleshooting</a>
 </details>
-<a href="oh-my-posh">oh my posh</a><br>
+<a href="https://github.com/DistantJragon/dotfiles/wiki/oh-my-posh">oh my posh</a><br>
 <a href="https://github.com/DistantJragon/dotfiles/wiki/Recommended-Tools">Recommended Tools</a>
