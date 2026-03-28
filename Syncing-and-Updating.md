@@ -52,18 +52,22 @@ repository before rebasing your personal branch on top of the updated master bra
    Replace `<branch-name>` with the name of your branch.
    I've named my branch "jcfg"
 2. Push the new branch to your fork by running `git push -u origin <branch-name>`.
-3. Switch to the new branch by running `git switch <branch-name>`[^1].
-
-[^1]:
-    If you are using an older version of Git, you may need to use `git checkout <branch-name>` instead.
-    [git switch](https://git-scm.com/docs/git-switch) and [git restore](https://git-scm.com/docs/git-restore)
-    were introduced in Git 2.23.
-    git switch and git restore are listed as experimental commands.
+3. Switch to the new branch by running `git switch <branch-name>`<sup><a href="#footnote1">[1]</a></sup>.
 
 Any changes should remain on this branch.
 The master branch should be kept clean and updated with the latest changes from the original repository.
 Remember to switch to your personal branch before making any changes to the configuration files, and to commit and push
 your changes to your personal branch (with appropriate commit messages).
+
+---
+
+<a name="footnote1">1</a>:
+   If you are using an older version of Git,
+   you may need to use `git checkout <branch-name>` instead.
+   [git switch](https://git-scm.com/docs/git-switch) and
+   [git restore](https://git-scm.com/docs/git-restore)
+   were introduced in Git 2.23.
+   git switch and git restore are listed as experimental commands.
 
 # Updating the Repository
 
@@ -76,7 +80,8 @@ original repository.
 2. Switch to the master branch by running `git switch master`.
 3. Merge the latest changes from the original repository by running `git merge upstream/master`.
 4. Switch to your personal branch by running `git switch <branch-name>`.
-5. Rebase your personal branch on top of the updated master branch by running `git rebase master`[^2].
+5. Rebase your personal branch on top of the updated master branch by running `git rebase master`
+   <sup><a href="#footnote2">[2]</a></sup>.
 6. Address any conflicts that may arise during the rebase process.
    You can use `git status` to check the status of the rebase and `git rebase --continue` to continue the rebase after
    resolving conflicts.
@@ -85,9 +90,11 @@ original repository.
 7. Push the updated personal branch to your fork by running `git push` if you forked the repository.
    If you did not fork the repository, this step can't be completed.
 
-[^2]:
-    [git rebase](https://git-scm.com/docs/git-rebase) rewrites commit history.
-    If you are working in a shared repository, you should avoid using git rebase on shared branches.
-    If you are working on a personal branch,
-    you can use git rebase to keep your changes on top of all the commits in the master branch.
-    Be cautious when using git rebase, as it can lead to lost work if used irresponsibly.
+---
+
+<a name="footnote2">2</a>:
+   [git rebase](https://git-scm.com/docs/git-rebase) rewrites commit history.
+   If you are working in a shared repository, you should avoid using git rebase on shared branches.
+   If you are working on a personal branch,
+   you can use git rebase to keep your changes on top of all the commits in the master branch.
+   Be cautious when using git rebase, as it can lead to lost work if used irresponsibly.
