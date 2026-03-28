@@ -1,5 +1,3 @@
-# Recommended Tools
-
 - rg  
   Greps multiple files at once, faster than grep.
 - zoxide  
