@@ -31,15 +31,6 @@ and using the `install.ps1` script included in the "install" directory on Window
 >
 > "JetbrainsMono Nerd Font and not JetbrainsMono Nerd Font **Mono**"
 
-- Other tools required for various Neovim plugins and functionalities  
-  There are many plugins and tools that can be used with Neovim, and some of them require additional tools to be useful.
-  pip with Python, and npm with Node.js are common requirements for plugins used in these dotfiles, however,
-  they don't satisfy all requirements.
-  I would recommend looking at the plugins,
-  especially all the packages and LSPs I've included in the lists that are given to Mason,
-  and removing the ones you don't need.
-  Then, you can install the required tools for the remaining plugins.
-
 > [!TIP]
 > After cloning the repository, you can rename `init.lua` to prevent it from being loaded,
 > so you can look through the configuration files with nvim and remove the plugins you don't need.
