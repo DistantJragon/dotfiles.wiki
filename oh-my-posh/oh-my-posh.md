@@ -1,4 +1,4 @@
-# oh my posh Introduction
+# Introduction
 
 [oh my posh](https://ohmyposh.dev/) is a prompt theme engine for various shells.
 
