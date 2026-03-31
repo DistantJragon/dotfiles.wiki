@@ -69,8 +69,8 @@ on top of the updated master branch.
 2. Push the new branch to your fork by running
    `git push -u origin <branch-name>`.
 3. Switch to the new branch by running
-   `git switch <branch-name>`
-   <sup><a href="#footnote1">[1]</a></sup>.
+   `git switch <branch-name>`.
+   <sup><a href="#footnote1">[1]</a></sup>
 
 Any changes should remain on this branch.
 The master branch should be kept clean and updated
@@ -107,8 +107,8 @@ also staying up-to-date with the latest changes from the original repository.
 4. Switch to your personal branch by running
    `git switch <branch-name>`.
 5. Rebase your personal branch on top of the updated master branch by running
-   `git rebase master`
-   <sup><a href="#footnote2">[2]</a></sup>.
+   `git rebase master`.
+   <sup><a href="#footnote2">[2]</a></sup>
 6. Address any conflicts that may arise during the rebase process.
    You can use `git status` to check the status of the rebase and
    `git rebase --continue` to continue the rebase after resolving conflicts.
